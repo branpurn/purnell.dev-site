@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>purnell.dev</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <style>
+    body, canvas {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: black;
+    }
+    canvas {
+      position: absolute;
+      z-index: -1;
+    }
+    #button-container {
+      position: absolute;
+      left: 50%;
+      top: 66.67%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      justify-content: center;
+    }
+    .button {
+      border: 2px solid white;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      margin: 0 5px;
+    }
+    #title {
+      position: absolute;
+      color: white;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      left: 50%;
+      font-size: 48px;
+      font-weight: bold;
+      top: 33.33%;
+      transform: translateX(-50%);
+    }
+    #ticker-container {
+      position: absolute;
+      left: 50%;
+      top: 45%; /* Adjusted to position below the title */
+      transform: translateX(-50%);
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 20px; /* Added margin for spacing */
+    }
+    #ticker {
+      display: inline-block;
+      animation: ticker 10s linear infinite;
+      font-family: Consolas, monospace;
+      color: white;
+    }
+    @keyframes ticker {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+    #legal {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.4;
+      z-index: 1;
+    }
+    #legal a {
+      color: white;
+    }
+  </style>
+  <script>
+    // Animated Starfield effect
+    function drawStarfield() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    
+      const stars = Array.from({ length: 100 }, () => {
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = 50;
+        return {
+          x: canvas.width / 2 + Math.cos(angle) * radius,
+          y: canvas.height / 2 + Math.sin(angle) * radius,
+          angle: angle,
+          speed: Math.random() * 3 + 1
+        };
+      });
+    
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#D3D3D3';
+    
+        stars.forEach(star => {
+          star.x += Math.cos(star.angle) * star.speed;
+          star.y += Math.sin(star.angle) * star.speed;
+    
+          let size = 1; // Default size
+    
+          if (star.x < 0 || star.x > canvas.width || star.y < 0 || star.y > canvas.height) {
+            const angle = Math.atan2(star.y - canvas.height / 2, star.x - canvas.width / 2);
+            const radius = 50;
+            star.x = canvas.width / 2 + Math.cos(angle) * radius;
+            star.y = canvas.height / 2 + Math.sin(angle) * radius;
+            star.angle = angle;
+            star.speed = Math.random() * 3 + 1;
+          } else {
+            // Calculate distance from center
+            const dx = star.x - canvas.width / 2;
+            const dy = star.y - canvas.height / 2;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+    
+            // Calculate size based on distance
+            size = Math.min(4, 1 + distance / 100);
+          }
+    
+          ctx.fillRect(star.x, star.y, size, size);
+        });
+    
+        requestAnimationFrame(render);
+      }
+    
+      render();
+    }
+
+    window.onload = function() {
+      const canvas = document.getElementById('starfield');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      drawStarfield();
+
+      // Match the ticker width to the title width
+      const title = document.getElementById('title');
+      const tickerContainer = document.getElementById('ticker-container');
+      tickerContainer.style.width = `${title.offsetWidth}px`;
+    };
+  </script>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div id="title">purnell.dev</div>
+  <div id="ticker-container">
+    <a id="ticker" href="https://somafm.com/player/#/now-playing/groovesalad">Now Playing: Groove Salad</a>
+  </div>
+  <div id="button-container">
+    <a class="button" href="https://b.purnell.dev">b.purnell.dev</a>
+    <a class="button" href="https://grafana.purnell.dev/dashboard/snapshot/OKCtsCglsXpJeckVtZB6KdvAjDWhSGCd">dashboard</a>
+    <!-- <a class="button" href="https://h.purnell.dev">h.purnell.dev</a> -->
+    <!-- <a class="button" href="https://www.thefire.org/">🇺🇸</a> -->
+  </div>
+  <div id="legal">Purnell Dev LLC, a Pennsylvania LLC<br><a href="mailto:b@purnell.dev">b@purnell.dev</a></div>
+</body>
+</html>
